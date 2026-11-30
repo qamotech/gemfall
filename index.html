@@ -1277,6 +1277,7 @@ function render(){ctx.setTransform(DPR,0,0,DPR,0,0);{let _cc=0;for(const e of en
   drawGem(0,-2,P.moving?17.5:17.5+Math.sin(G.time*3)*0.55,P.hurtT>0?'#f87171':skinColor(),0);/* body crystal armor */
   ctx.strokeStyle='#92400e';ctx.lineWidth=3.2;ctx.beginPath();ctx.moveTo(-9.5,-11.5);ctx.lineTo(7.5,5.5);ctx.moveTo(9.5,-11.5);ctx.lineTo(-7.5,5.5);ctx.stroke();/* leather war straps */
   ctx.fillStyle='#78350f';ctx.fillRect(-10.5,6.5,21,3.6);ctx.fillStyle='#fbbf24';ctx.fillRect(-2.2,6.2,4.4,4.2);/* belt + gold buckle */
+  for(const sd of[-1,1]){ctx.fillStyle='#4a2c14';ctx.beginPath();ctx.arc(sd*14.2,3.4,4,0,6.283);ctx.fill();ctx.fillStyle='#6b4423';ctx.beginPath();ctx.arc(sd*13.2,2.2,2.1,0,6.283);ctx.fill();ctx.fillStyle='#2f1c0b';ctx.fillRect(sd*14.2-3.6,-1.4,7.2,2)}/* dark brown gloves + cuffs */
   ctx.save();ctx.globalAlpha=0.5+0.3*Math.sin(G.time*4);ctx.strokeStyle='#fef9c3';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(0,-2,6+Math.sin(G.time*4)*1.2,0,6.283);ctx.stroke();ctx.restore();
   if(P.hp<P.maxhp*0.3){ctx.strokeStyle='rgba(20,8,30,.6)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(-4,-12);ctx.lineTo(0,-4);ctx.lineTo(-3,4);ctx.moveTo(6,-8);ctx.lineTo(3,0);ctx.stroke()}
   ctx.save();ctx.globalAlpha=0.35+0.3*Math.sin(G.time*1.4);ctx.fillStyle='#fff';ctx.beginPath();const sx=Math.sin(G.time*0.9)*7;ctx.moveTo(sx-2,-15);ctx.lineTo(sx+2,-15);ctx.lineTo(sx-4,8);ctx.closePath();ctx.fill();ctx.restore();
