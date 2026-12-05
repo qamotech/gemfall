@@ -13,7 +13,12 @@
 html,body{width:100%;height:100%;overflow:hidden;background:#0b0618;font-family:'Segoe UI',system-ui,sans-serif;color:#e8e4ff;touch-action:none;overscroll-behavior:none}
 #gameCanvas{position:fixed;inset:0;display:block}
 .screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:flex-start;padding:20px;z-index:20;overflow-y:auto}
-.screen>*{zoom:var(--uiz,0.88)}
+.screen>*{transform:scale(var(--uiz,0.88));transform-origin:center center;flex:none}
+#hud.chromeOff{visibility:hidden}
+.tutItem{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;margin:2px 10px 2px 0}
+.tutBox2{width:15px;height:15px;flex:none;border:2px solid #a78bfa;border-radius:4px;background:rgba(255,255,255,.05)}
+.tutItem.done .tutBox2{background:#22c55e;border-color:#4ade80}
+@media (orientation:landscape) and (max-height:520px){.screen{padding:8px}}
 .screen>*:first-child{margin-top:auto}
 .screen>*:last-child{margin-bottom:auto}
 .screen.active{display:flex}
@@ -287,9 +292,9 @@ body.goldjoy #joy{border-color:#fbbf24;background:rgba(251,191,36,.22)}
     <div class="row"><button class="btn ghost" id="btnVault">🏦 Gem Vault</button><button class="btn ghost" id="btnHow">❓ How to Play</button></div>
     <div class="row"><button class="btn ghost" id="btnScores">🏆 Scores</button><button class="btn ghost" id="btnBestiary">📖 Bestiary</button></div>
     <div class="row"><button class="btn ghost" id="btnAch">🎖️ Trophies</button><button class="btn ghost" id="btnStats">📊 Stats</button></div>
-    <div class="row"><button class="btn ghost" id="btnSettings">⚙️ Settings</button><button class="btn ghost" id="btnCredits">📜 Credits</button></div>
+    <div class="row"><button class="btn ghost" id="btnSettings">⚙️ Settings</button><button class="btn ghost" id="btnCredits2">📜 Credits</button></div>
     <p class="small" id="titleMeta"></p>
-    <p class="small" style="display:inline-block;padding:5px 14px;border:1.5px solid rgba(167,139,250,.55);border-radius:9px;background:linear-gradient(180deg,rgba(60,35,120,.65),rgba(24,12,54,.65));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 8px rgba(0,0,0,.5);letter-spacing:.06em">v2.3 · 💎N🎱 · Qamelot Studio</p>
+    <p class="small" style="display:inline-block;padding:5px 14px;border:1.5px solid rgba(167,139,250,.55);border-radius:9px;background:linear-gradient(180deg,rgba(60,35,120,.65),rgba(24,12,54,.65));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 8px rgba(0,0,0,.5);letter-spacing:.06em">v2.4 · 💎N🎱 · Qamelot Studio</p>
   </div>
 </div>
 
@@ -399,7 +404,8 @@ body.goldjoy #joy{border-color:#fbbf24;background:rgba(251,191,36,.22)}
   <div class="setRow"><label>🤖 Draft auto-pick</label><select id="setAutoDraft"><option value="0">Off — I choose</option><option value="1">On — best pick for me</option></select></div>
   <div class="setRow"><label>🗡️ Auto-Blade Assist (new players)</label><select id="setAutoBlade"><option value="1">On</option><option value="0">Off</option></select></div>
   <div class="setRow"><label>👤 Save profile</label><select id="setProfile"><option value="A">Profile A</option><option value="B">Profile B</option><option value="C">Profile C</option></select></div>
-  <div class="setRow"><label>💾 Save data</label><span><button class="btn small" id="btnExportSave">Export</button> <button class="btn small" id="btnImportSave">Import</button></span></div>
+  <div class="setRow"><label>💾 Save data</label><span><button class="btn small" id="btnExportSave">Export file</button> <button class="btn small" id="btnImportSave">Import file</button></span></div>
+  <div class="setRow" id="undoImportRow" style="display:none"><label>↩️ Undo / recovery</label><span><button class="btn small" id="btnUndoImport">↩️ Undo Last Import</button> <button class="btn small" id="btnRestoreSnap">🛟 Restore backup snapshot</button></span></div>
   <div class="setRow"><label>📥 Import JSON</label><textarea id="importBox" rows="2" style="flex:1;background:#17102e;color:#e9e4ff;border:1px solid #4c1d95;border-radius:8px" placeholder="Paste an exported save here, then tap Import"></textarea></div>
   <div class="setRow"><label>🛠️ FPS counter</label><select id="setFps"><option value="0">Off</option><option value="1">On</option></select></div>
   <div class="setRow"><label>🩸 Diablo grade</label><select id="setDiablo"><option value="0">Off</option><option value="1">On</option></select></div>
@@ -417,7 +423,8 @@ body.goldjoy #joy{border-color:#fbbf24;background:rgba(251,191,36,.22)}
   <div class="setRow"><label>🕹️ Golden joystick</label><select id="setGoldjoy"><option value="0">Off</option><option value="1">On</option></select></div>
   <div class="setRow"><label>🗺️ Arena theme</label><select id="setTheme"></select></div>
   <div class="setRow"><label>💾 Save transfer code</label><textarea id="saveCode" placeholder="Export your save, or paste a code here to import"></textarea></div>
-  <div class="row"><button class="btn small" id="btnExport">⬆️ Export Save</button><button class="btn small" id="btnImport">⬇️ Import Save</button></div>
+  <div class="row"><button class="btn small" id="btnExport">⬆️ Copy transfer code</button><button class="btn small" id="btnImport">⬇️ Import code</button></div>
+  <p class="small">Two ways to move a save: a JSON <b>file</b> (Save data, above) or a <b>transfer code</b> (here) — both restore the same save.</p>
   <p class="small" id="backupLine"></p>
   <button class="btn" id="btnIntroReplay">🎬 Replay Intro</button>
   <button class="btn gold" id="btnWipe">🗑️ Wipe All Saves</button>
@@ -461,7 +468,7 @@ body.goldjoy #joy{border-color:#fbbf24;background:rgba(251,191,36,.22)}
   <p class="small" style="text-align:center;margin-bottom:12px">Choose one blessing</p>
   <div id="shrineBtns"></div>
 </div></div>
-<div class="screen" id="scr-credits"><div class="panel" style="max-width:460px">
+<div class="screen" id="scr-victory"><div class="panel" style="max-width:460px">
   <h2 style="text-align:center">🎬 GEMFALL</h2>
   <p style="text-align:center;line-height:1.7">Forged in the Qamelot workshop by 💎N🎱 for Nathan and family.<br>Every gem tells a story. Thanks for playing ours.</p>
   <div id="creditsStats" style="font-size:14px;line-height:1.8;margin:10px 0"></div>
@@ -637,15 +644,36 @@ function fmtTime(s){s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).pad
 function defaultSave(){return{ver:CFG.VER,gems:0,meta:{},scores:[],ach:{},stats:{runs:0,kills:0,wins:0,bestWave:0,bestTime:0,dashes:0,playSecs:0,bestCombo:0,mostKills:0,fastestWin:0,flawless:0,gemsEarned:0,manualKills:0,spiderKills:0},settings:{music:70,sfx:80,shake:1,dmg:1,flash:1,skin:'sapphire',tone:'fair',fps:0,particles:1,dmgSize:1,joy:0,manualW:[],diablo:0,dead:10,btnScale:100,drift:0,hc:0,batt:0,dps:0,gothic:0,retro:0,bighead:0,confetti:0,drums:0,goldjoy:1,themePick:'',trailC:'cyan',arcC:'white',uiScale:0.88,renderScale:1,speed:1,autoDraft:0,haptics:1,autoBlade:true},skins:['sapphire'],endlessUnlocked:false,seenIntro:false,bestiary:{},bestiaryKills:{},dailyBest:{},ascension:false,tutDone:false}}
 function sanitizeSave(o){const d=defaultSave();if(!o||typeof o!=='object')return d;
  for(const k of Object.keys(d)){if(o[k]===undefined)continue;if(typeof d[k]==='object'&&!Array.isArray(d[k])){Object.assign(d[k],(o[k]&&typeof o[k]==='object')?o[k]:{})}else d[k]=o[k]}
- if(!isFinite(d.gems)||d.gems<0)d.gems=0;return d}
+ /* v2.4: every numeric leaf is type/range-checked — hostile values are clamped or reset, never trusted */
+ const N=(v,df,lo,hi)=>{v=(typeof v==='number'&&isFinite(v))?v:df;if(lo!=null&&v<lo)v=lo;if(hi!=null&&v>hi)v=hi;return v};
+ d.gems=N(d.gems,0,0,1e9);
+ if(d.stats&&typeof d.stats==='object')for(const k of Object.keys(d.stats))d.stats[k]=N(d.stats[k],0,0,1e12);
+ if(d.meta&&typeof d.meta==='object')for(const k of Object.keys(d.meta)){const v=d.meta[k];d.meta[k]=(typeof v==='boolean')?(v?1:0):N(v,0,0,999)}
+ if(d.settings&&typeof d.settings==='object'){const ds=defaultSave().settings;for(const k of Object.keys(ds)){const dv=ds[k],v=d.settings[k];if(typeof dv==='number')d.settings[k]=N(v,dv,0,100000);else if(typeof dv==='boolean')d.settings[k]=(typeof v==='boolean')?v:dv;else if(typeof dv==='string')d.settings[k]=(typeof v==='string')?v:dv}
+  if(!Array.isArray(d.settings.manualW))d.settings.manualW=[];d.settings.manualW=d.settings.manualW.filter(x=>typeof x==='string')}
+ if(!Array.isArray(d.skins))d.skins=['sapphire'];d.skins=d.skins.filter(x=>SKINS.some(s=>s[0]===x));if(!d.skins.includes('sapphire'))d.skins.unshift('sapphire');
+ if(!d.settings||!d.skins.includes(d.settings.skin))d.settings.skin='sapphire';
+ if(!Array.isArray(d.scores))d.scores=[];d.scores=d.scores.filter(s=>s&&typeof s==='object').map(s=>({score:N(s.score,0,0,1e12),mode:typeof s.mode==='string'?s.mode:'normal',top:(s.top==null?null:String(s.top)),wave:N(s.wave,0,0,100000),kills:N(s.kills,0,0,1e9),time:N(s.time,0,0,1e9),date:typeof s.date==='string'?s.date:''})).slice(0,50);
+ for(const mk of ['bestiaryKills','dailyBest','advStars','mastery','socketGems']){if(d[mk]&&typeof d[mk]==='object'&&!Array.isArray(d[mk]))for(const k of Object.keys(d[mk]))d[mk][k]=N(d[mk][k],0,0,1e12)}
+ if(d.heroStats&&typeof d.heroStats==='object')for(const k of Object.keys(d.heroStats)){const hs=d.heroStats[k];if(hs&&typeof hs==='object'){hs.runs=N(hs.runs,0,0,1e9);hs.kills=N(hs.kills,0,0,1e12);hs.bestTime=N(hs.bestTime,0,0,1e9)}}
+ if(d.pb&&typeof d.pb==='object')for(const k of Object.keys(d.pb)){const p2=d.pb[k];if(p2&&typeof p2==='object'){p2.wave=N(p2.wave,0,0,100000);p2.kills=N(p2.kills,0,0,1e9);p2.time=N(p2.time,0,0,1e9);p2.winTime=N(p2.winTime,0,0,1e9)}}
+ for(const bk of ['endlessUnlocked','seenIntro','ascension','tutDone','eternal','affixSeen','wagerWon'])if(d[bk]!==undefined)d[bk]=!!d[bk];
+ if(typeof d.shards!=='undefined')d.shards=N(d.shards,0,0,1e9);
+ return d}
 let PROF='A';try{PROF=localStorage.getItem('gemfall_profile')||'A'}catch(e){}
 function SKEY(){return PROF==='A'?CFG.SAVE_KEY:CFG.SAVE_KEY+'_p'+PROF}
+function RESKEY(){return 'gemfall_resume_'+PROF}
+function writeSnapshot(){if(typeof G==='undefined'||typeof P==='undefined'||G.mode!=='normal'||G.wave<2)return;try{localStorage.setItem(RESKEY(),JSON.stringify({v:2,mode:G.mode,wave:G.wave,time:G.time,kills:G.kills,level:P.level,xp:P.xp,xpNext:P.xpNext,hp:P.hp,maxhp:P.maxhp,weapons:P.weapons,passives:P.passives,boosts:P.boosts,relic:P.relic,trades:P.trades,weaponDmg:P.weaponDmg,shieldHp:P.shieldHp,lvlHp:P.lvlHp,rerolls:G.rerolls,freeReroll:G.freeReroll,revives:G.revives,shopRevive:G.shopRevive,insurance:G.insurance,contract:G.contract,contractCurse:G.contractCurse,contractCd:G._contractCd,buffs:G.buffs,shield:G.shield,guardHeart:G.guardHeart,scoreBonus:G.scoreBonus,shardsRun:G.shardsRun,gemsRun:G.gemsRun,vaultRun:G.vaultRun,gemsCollected:G.gemsCollected,bestCombo:G.bestCombo,combo:G.combo,elitesRun:G.elitesRun,dmgDealt:G.dmgDealt,wepDmg:G.wepDmg,banished:G.banished,banishUsed:G.banishUsed,theme:G.theme,themeBuff:G.themeBuff,ascended:G.ascended,advId:G.advId,trialWeapon:G.trialWeapon,runMod:G.runMod,avarice:G.avarice,wager:G.wager,dashUsed:G.dashUsed,tut:G.tut,shrine:G.shrine?{x:G.shrine.x,y:G.shrine.y,used:!!G.shrine.used}:null,shrineB:G.shrineB?{x:G.shrineB.x,y:G.shrineB.y,used:!!G.shrineB.used}:null,shrineT:G.shrineT,bossShrineT:G.bossShrineT,shrineRerolled:G.shrineRerolled,draftN:G.draftN,firstChest:G.firstChest,elitesSpawned:G.elitesSpawned,gateSpawned:G._gateSpawned?1:0}))}catch(e){}}
 function saveGame(){try{const payload=JSON.stringify(SAVE);const env=JSON.stringify({ver:CFG.VER,seq:(SAVESEQ+1),payload,ck:fnv1a(payload)});
  const slot=localStorage.getItem(SKEY()+'_meta')==='B'?'A':'B';localStorage.setItem(SKEY()+'_'+slot,env);
- if(localStorage.getItem(SKEY()+'_'+slot)===env){localStorage.setItem(SKEY()+'_meta',slot);SAVESEQ++}}catch(e){/* storage full/blocked: game continues */}}
+ if(localStorage.getItem(SKEY()+'_'+slot)===env){localStorage.setItem(SKEY()+'_meta',slot);SAVESEQ++;try{localStorage.setItem('gemfall_lastGood',env)}catch(e){}}}catch(e){/* storage full/blocked: game continues */}}
 let SAVESEQ=0;
 function loadGame(){let _best=null,_bs=-1;for(const slot of ['A','B']){try{const raw=localStorage.getItem(SKEY()+'_'+slot);if(!raw)continue;const env=JSON.parse(raw);
- if(env.ck===fnv1a(env.payload)&&(env.seq||0)>_bs){_bs=env.seq||0;_best=env}}catch(e){}}if(_best){SAVESEQ=_bs;return sanitizeSave(JSON.parse(_best.payload))}return defaultSave()}
+ if(env.ck===fnv1a(env.payload)&&(env.seq||0)>_bs){_bs=env.seq||0;_best=env}}catch(e){}}
+ /* v2.4: both slots corrupt -> fall back to the fleet backup snapshot, WITH a flag so boot can say so */
+ if(!_best){try{const _lg=localStorage.getItem('gemfall_lastGood');if(_lg){const env=JSON.parse(_lg);if(env.ck===fnv1a(env.payload)){try{localStorage.setItem(SKEY()+'_A',_lg);localStorage.setItem(SKEY()+'_meta','A')}catch(e){}window.GF_RECOVERED=1;_bs=env.seq||0;_best=env}}}catch(e){}}
+ if(!_best){try{const _sn=JSON.parse(localStorage.getItem('gemfall_backupSnap')||'null');if(_sn&&_sn.data){for(const slot of ['A','B']){const raw=_sn.data[SKEY()+'_'+slot];if(!raw)continue;const env=JSON.parse(raw);if(env.ck===fnv1a(env.payload)){try{localStorage.setItem(SKEY()+'_'+slot,raw);localStorage.setItem(SKEY()+'_meta',slot)}catch(e){}window.GF_RECOVERED=1;_bs=env.seq||0;_best=env;break}}}}catch(e){}}
+ if(_best){SAVESEQ=_bs;return sanitizeSave(JSON.parse(_best.payload))}return defaultSave()}
 let SAVE=loadGame();
 function metaTier(id){return SAVE.meta[id]||0}
 </script>
@@ -867,7 +895,7 @@ function startRun(mode){AU.resume();G.mode=mode;G.dailySeed=(mode==='daily');
  const mt=id=>metaTier(id);
  G.ascended=!!SAVE.ascension&&mode==='normal';
  G.dailyMod=G.dailySeed?(Number(new Date().toISOString().slice(0,10).replace(/-/g,''))%10):-1;
- G.tut={move:false,dash:false,collect:false,strike:false};G.lastEliteT=0;G.forceElite=false;G.elitesRun=0;G.dmgDealt=0;G.wepDmg={};G.strikeCombo=0;G.strikeComboT=0;G.aftershockT=0;G.banished={};G.banishUsed=0;G.tincture=0;G.rankI=0;G.anvilT=70;G.anvil=null;G.tether=null;G.tether2=null;G.strikeN=0;G.echoT=0;G._lowWarned=0;G.lap=0;G.swCd=0;G.runMod=null;G.avarice=false;G.advId=null;G.contract=null;G.contractCurse=0;G.abilCd=0;G._contractCd=0;G.props=[];for(let pi=0;pi<26;pi++){const pa=pi/26*6.283+((pi*37)%10)*0.02,pr2=CFG.ARENA_R0-40-((pi*53)%90);G.props.push({x:Math.cos(pa)*pr2,y:Math.sin(pa)*pr2,s:14+((pi*29)%22),ph:pi*1.7})}G.magVacT=20;G._vitalCap=0;G.shardsRun=0;G.scoreBonus=0;G.gemStreak=0;G.gemStreakT=0;G.firstChest=0;G.guardHeart=false;G._endPaid=0;G.rushIdx=0;G.rushT=null;G._rushDone=0;G.wager=(mode==='hardcore')?100:0;G.pendingPortal=false;G.themeBuff=null;G.greedRift=false;G.waveType=null;G.draftN=0;G.draftedThisRun=false;G.toastQ=[];G._noWep=0;G.dmgTakenBy={};G.waveDmg=0;G.shopRevive=0;G.insurance=0;G.insurancePaid=0;G.eventPending=null;G.shrineRerolled=0;G.felledBy=null;G.felledKey=null;G.lastInputT=performance.now();G._overDelayed=0;G.fireworks=null;G.pendingOver=0;G.finale=null;G.corpses=[];G.letterbox=0;G.camDip=0;G.mergeT=1;G.thornHits=0;G.dashResetCd=0;G.gemsCollected=0;G.bossShrineT=20;G.spikeT=7;G.slowmoT=0;G.hurtAng=0;P.lvlHp=0;P.shieldHp=SAVE.meta.sup_aegis?45:0;P.hitCount=0;P.weaponKills={};
+ G.tut={move:false,dash:false,collect:false,strike:false};G.lastEliteT=0;G.forceElite=false;G.elitesRun=0;G.dmgDealt=0;G.wepDmg={};G.strikeCombo=0;G.strikeComboT=0;G.aftershockT=0;G.banished={};G.banishUsed=0;G.tincture=0;G.rankI=0;G.anvilT=70;G.anvil=null;G.tether=null;G.tether2=null;G.strikeN=0;G.echoT=0;G._lowWarned=0;G.lap=0;G.swCd=0;G.runMod=null;G.avarice=false;G.advId=null;G.contract=null;G.contractCurse=0;G.abilCd=0;G._contractCd=0;G.props=[];for(let pi=0;pi<26;pi++){const pa=pi/26*6.283+((pi*37)%10)*0.02,pr2=CFG.ARENA_R0-40-((pi*53)%90);G.props.push({x:Math.cos(pa)*pr2,y:Math.sin(pa)*pr2,s:14+((pi*29)%22),ph:pi*1.7})}G.magVacT=20;G._vitalCap=0;G.shardsRun=0;G.scoreBonus=0;G.gemStreak=0;G.gemStreakT=0;G.firstChest=0;G.guardHeart=false;G._endPaid=0;G._banked=0;G.rushIdx=0;G.rushT=null;G._rushDone=0;G.wager=(mode==='hardcore')?100:0;G.pendingPortal=false;G.themeBuff=null;G.greedRift=false;G.waveType=null;G.draftN=0;G.draftedThisRun=false;G.toastQ=[];G._noWep=0;G.dmgTakenBy={};G.waveDmg=0;G.shopRevive=0;G.insurance=0;G.insurancePaid=0;G.eventPending=null;G.shrineRerolled=0;G.felledBy=null;G.felledKey=null;G.lastInputT=performance.now();G._overDelayed=0;G.fireworks=null;G.pendingOver=0;G.finale=null;G.corpses=[];G.letterbox=0;G.camDip=0;G.mergeT=1;G.thornHits=0;G.dashResetCd=0;G.gemsCollected=0;G.bossShrineT=20;G.spikeT=7;G.slowmoT=0;G.hurtAng=0;P.lvlHp=0;P.shieldHp=SAVE.meta.sup_aegis?45:0;P.hitCount=0;P.weaponKills={};
  P.x=0;P.y=0;P.vx=0;P.vy=0;P.maxhp=100+mt('vital')*10+(SAVE.meta.sup_titan?60:0)+(SAVE.meta.bless?0:0);P.hp=P.maxhp;if((SAVE.sockets||[]).some(x=>x==='emerald')){const _es=(SAVE.sockets||[]).filter(x=>x==='emerald').length;P.maxhp+=Math.round(P.maxhp*0.03*_es);P.hp=P.maxhp}P.level=1;P.xp=0;P.xpNext=xpForLevel(1);
  P.speed=220*(1+mt('speed')*0.03)*(SAVE.shardShop&&SAVE.shardShop.stride?1.03:1)*(SAVE.meta.sup_chrono?1.1:1);P.dmgMul=(1+mt('might')*0.04)*(SAVE.meta.sup_over?1.15:1);P.spdMul=1;P.areaMul=1;P.armor=mt('armor')*0.03;
  P.regen=mt('regen')*0.25+(SAVE.meta.sup_titan?0.6:0);P.crit=5+mt('crit')*2+(SAVE.meta.sup_deadeye?8:0);P.luck=mt('luck')*0.03;P.magnetR=70*(1+mt('magnet')*0.15);
@@ -878,7 +906,7 @@ function startRun(mode){AU.resume();G.mode=mode;G.dailySeed=(mode==='daily');
  P.weapons={blade:{lvl:1,cd:0,evo:false}};if(mode==='trial'&&G.trialWeapon&&WEAPONS[G.trialWeapon])P.weapons[G.trialWeapon]={lvl:3,cd:0,evo:false};if(mode==='nightmare'){G.ascended=true}G.runManualKills=0;G._manBonus=0;P.passives={};P.boosts={might:0,hastb:0,vitb:0};P.relic=null;P.trades={spd:0,hp:0,dmg:0};P.strikeN=0;P.weaponDmg={};
  G.revives=(mt('revive')?1:0);G.rerolls=1+mt('reroll');G.freeReroll=1;
  if(SAVE.meta.bless){P.dmgMul*=1.1;P.spdMul*=1.1}
- SAVE.stats.runs++;if(mode==='endless')ach('endless');if(mode==='daily')ach('daily');saveGame();
+ try{localStorage.removeItem(RESKEY())}catch(e){}SAVE.stats.runs++;if(mode==='endless')ach('endless');if(mode==='daily')ach('daily');saveGame();
  showScreen(null);$('hud').classList.add('active');applyControls();$('atkBtn').style.display='block';
  AU.intensity=1;waveBanner('WAVE 1','Survive the Gemfall!');nextWave();
  if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(()=>{})
@@ -1905,7 +1933,7 @@ function updateHUD(){$('hpFill').style.width=Math.max(0,P.hp/P.maxhp*100)+'%';$(
  $('slamBtn').style.background='conic-gradient(rgba(253,186,116,.85) '+Math.round((1-Math.max(0,P.slamCd)/P.slamCdMax)*360)+'deg, rgba(124,45,18,.55) 0deg)';
  const _bw=P.weapons.blade,_bf=_bw?1-Math.max(0,_bw.cd)/(_bw._cdMax||0.9):1;$('atkBtn').style.background='conic-gradient(rgba(252,165,165,.9) '+Math.round(_bf*360)+'deg, rgba(127,29,29,.6) 0deg)';$('atkBtn').style.boxShadow=_bf>=1?'0 0 18px rgba(248,113,113,.85)':'none';$('atkBtn').classList.toggle('ready',_bf>=1);
  G.buildT=(G.buildT||0)-1;if(G.buildT<=0){G.buildT=30;$('buildRow').textContent=buildRowHTML();
-  if(!SAVE.tutDone&&G.tut){const t=G.tut;$('tutBox').innerHTML=(t.move?'✅':'⬜')+' Move &nbsp;'+(t.dash?'✅':'⬜')+(IS_TOUCH?' Dash (button) &nbsp;':' Dash (SPACE) &nbsp;')+(t.collect?'✅':'⬜')+' Collect 💎 gems &nbsp;'+(t.strike?'✅':'⬜')+' Strike ⚔️ '+(t.draft?'✅':'⬜')+' Draft 🎴';
+  if(!SAVE.tutDone&&G.tut){const t=G.tut;const _ti=(dn,lb)=>'<span class="tutItem'+(dn?' done':'')+'"><span class="tutBox2"></span>'+lb+'</span>';$('tutBox').innerHTML=_ti(t.move,'Move')+_ti(t.dash,IS_TOUCH?'Dash (button)':'Dash (SPACE)')+_ti(t.collect,'Collect 💎 gems')+_ti(t.strike,'Strike ⚔️')+_ti(t.draft,'Draft 🎴');
    if(t.move&&t.dash&&t.collect&&t.strike&&t.draft){SAVE.tutDone=true;saveGame();setTimeout(()=>$('tutBox').style.display='none',1600)}}}
  $('hpText').textContent=Math.ceil(Math.max(0,P.hp))+' / '+P.maxhp;
  $('xpFill').style.width=Math.min(100,P.xp/P.xpNext*100)+'%';$('xpFill').style.background=(P.xp/P.xpNext>0.85)?'linear-gradient(90deg,#ea580c,#f97316,#fdba74)':'';$('xpText').textContent='Lv '+P.level;
@@ -1929,7 +1957,7 @@ function endStatsHTML(){const rows=[['⚔️ Waves reached',G.wave],['⏱️ Tim
  tops.forEach((t,i)=>{h+='<tr><td>'+['🥇','🥈','🥉'][i]+' '+t[0]+'</td><td style="text-align:right;font-weight:800">'+Math.round(t[1])+' dmg</td></tr>'});
  const grade=G.wave>=20?'S':(G.wave>=15?'A':(G.wave>=10?'B':(G.wave>=5?'C':'D')));
  h+='<tr><td>⭐ Run grade</td><td style="text-align:right;font-weight:800;font-size:19px">'+grade+'</td></tr>';return h}
-function recordScore(won){if(G.mode==='trial')return;const _hs=(SAVE.heroStats=SAVE.heroStats||{})[SAVE.settings.skin]||(SAVE.heroStats[SAVE.settings.skin]={runs:0,kills:0,bestTime:0});_hs.runs++;_hs.kills+=G.kills;_hs.bestTime=Math.max(_hs.bestTime,Math.round(G.time));if(!G.dashUsed&&G.wave>=10){questState().prog.nodash=1;questCheck()}SAVE.pb=SAVE.pb||{};const _pbm=SAVE.pb[G.mode]||(SAVE.pb[G.mode]={wave:0,winTime:0});if(G.wave>_pbm.wave)_pbm.wave=G.wave;if(G.kills>(_pbm.kills||0))_pbm.kills=G.kills;if(G.time>(_pbm.time||0))_pbm.time=Math.round(G.time);if(won&&(!_pbm.winTime||G.time<_pbm.winTime))_pbm.winTime=Math.round(G.time);const _entry={score:Math.round((G.kills*10+G.wave*100+(won?5000:0)+(G.scoreBonus||0))*(G.mode==='cursed'?1.5:1)*(G.dailyMod===4?1.25:1)),mode:G.mode,top:(()=>{const t=Object.entries(G.wepDmg||{}).sort((a,b)=>b[1]-a[1])[0];return t?t[0]:null})(),wave:G.wave,kills:G.kills,time:Math.round(G.time),date:new Date().toLocaleDateString()};SAVE.scores.push(_entry);
+function recordScore(won){G._banked=1;if(G.mode==='trial')return;const _hs=(SAVE.heroStats=SAVE.heroStats||{})[SAVE.settings.skin]||(SAVE.heroStats[SAVE.settings.skin]={runs:0,kills:0,bestTime:0});_hs.runs++;_hs.kills+=G.kills;_hs.bestTime=Math.max(_hs.bestTime,Math.round(G.time));if(!G.dashUsed&&G.wave>=10){questState().prog.nodash=1;questCheck()}SAVE.pb=SAVE.pb||{};const _pbm=SAVE.pb[G.mode]||(SAVE.pb[G.mode]={wave:0,winTime:0});if(G.wave>_pbm.wave)_pbm.wave=G.wave;if(G.kills>(_pbm.kills||0))_pbm.kills=G.kills;if(G.time>(_pbm.time||0))_pbm.time=Math.round(G.time);if(won&&(!_pbm.winTime||G.time<_pbm.winTime))_pbm.winTime=Math.round(G.time);const _entry={score:Math.round((G.kills*10+G.wave*100+(won?5000:0)+(G.scoreBonus||0))*(G.mode==='cursed'?1.5:1)*(G.dailyMod===4?1.25:1)),mode:G.mode,top:(()=>{const t=Object.entries(G.wepDmg||{}).sort((a,b)=>b[1]-a[1])[0];return t?t[0]:null})(),wave:G.wave,kills:G.kills,time:Math.round(G.time),date:new Date().toLocaleDateString()};SAVE.scores.push(_entry);
  SAVE.scores.sort((a,b)=>b.score-a.score);SAVE.scores=SAVE.scores.slice(0,10);
  const _topW=Object.entries(P.weaponDmg).sort((a,b)=>b[1]-a[1])[0];
  _entry.top=_topW?_topW[0]:'—';
@@ -1938,7 +1966,7 @@ function recordScore(won){if(G.mode==='trial')return;const _hs=(SAVE.heroStats=S
  if(SAVE.stats.gemsEarned>=10000)ach('million');
  SAVE.stats.bestWave=Math.max(SAVE.stats.bestWave,G.wave);SAVE.stats.bestTime=Math.max(SAVE.stats.bestTime,Math.round(G.time));SAVE.stats.playSecs+=Math.round(G.time);
  if(G.wave>=5)ach('w5');if(G.wave>=10)ach('w10');if(!G.waveDmgTaken)ach('nohit');saveGame()}
-function gameOver(won){try{localStorage.removeItem('gemfall_resume')}catch(e){}if(won&&!G._overDelayed){G._overDelayed=1;G.fireworks={t:0,n:0};G.pendingOver=1.4;P.invuln=99;for(const e of enemies)e.alive=false;return}if(!won)flashFx('rgba(0,0,0,',0.5);if(!G._endPaid){G._endPaid=1;G.interest=Math.min(25,Math.floor(SAVE.gems/100));if(G.interest>0){SAVE.gems+=G.interest;G.vaultRun+=G.interest}
+function gameOver(won){try{localStorage.removeItem(RESKEY())}catch(e){}if(won&&!G._overDelayed){G._overDelayed=1;G.fireworks={t:0,n:0};G.pendingOver=1.4;P.invuln=99;for(const e of enemies)e.alive=false;return}if(!won)flashFx('rgba(0,0,0,',0.5);if(!G._endPaid){G._endPaid=1;G.interest=Math.min(25,Math.floor(SAVE.gems/100));if(G.interest>0){SAVE.gems+=G.interest;G.vaultRun+=G.interest}
  const _today=new Date().toDateString();if(SAVE.lastPlayDay!==_today){SAVE.lastPlayDay=_today;G.dayBonus=Math.floor(G.vaultRun*0.25);if(G.dayBonus>0){SAVE.gems+=G.dayBonus;G.vaultRun+=G.dayBonus}}else G.dayBonus=0;
  if(!won&&G.insurance){G.insurancePaid=Math.floor(G.vaultRun*0.5);SAVE.gems+=G.insurancePaid;G.vaultRun+=G.insurancePaid}
  if(G.wager){if(won){SAVE.wagerWon=1;SAVE.gems+=G.wager*2;G.vaultRun+=G.wager*2;setTimeout(()=>toast('🎲 WAGER WON! +200 🏦'),400)}else setTimeout(()=>toast('🎲 Wager lost — the Rift keeps your 100 🏦'),400)}
@@ -1951,7 +1979,7 @@ checkUnlocks();burst(P.x,P.y,'#a78bfa',16,120,4,'soul',1.1);G.lvlBeamT=1.1;ringF
  $('overStats').innerHTML=endStatsHTML();countUp();G.lastRunStats={wave:G.wave,kills:G.kills,time:Math.round(G.time)};{const _bl=$('btnLap');if(_bl)_bl.style.display=won?'':'none';const _bc=$('btnOverCredits');if(_bc)_bc.style.display=won?'':'none'}$('overTip').textContent='💡 Tip: '+TIPS[(Math.random()*TIPS.length)|0];
  for(let i=0;i<30;i++)burst(Math.random()*innerWidth,Math.random()*innerHeight*0.7,['#67e8f9','#c084fc','#f9a8d4'][i%3],1,120,5,'gem',1.3);
  sfx('lose');showScreen('scr-over')}
-function victory(){try{localStorage.removeItem('gemfall_resume')}catch(e){}if(G.state!=='PLAYING')return;ach('w20');SAVE.stats.wins++;if(G.advId){const _sc=advScore();SAVE.advStars=SAVE.advStars||{};if(_sc>(SAVE.advStars[G.advId]||0))SAVE.advStars[G.advId]=_sc;ach('adv1');setTimeout(()=>toast('⭐ Adventure complete: '+'⭐'.repeat(_sc)),700)}
+function victory(){try{localStorage.removeItem(RESKEY())}catch(e){}if(G.state!=='PLAYING')return;ach('w20');SAVE.stats.wins++;if(G.advId){const _sc=advScore();SAVE.advStars=SAVE.advStars||{};if(_sc>(SAVE.advStars[G.advId]||0))SAVE.advStars[G.advId]=_sc;ach('adv1');setTimeout(()=>toast('⭐ Adventure complete: '+'⭐'.repeat(_sc)),700)}
  G.vaultRun+=250;SAVE.gems+=250;recordScore(true);
  G.state='OVER';AU.intensity=0;$('hud').classList.remove('active');$('dashBtn').style.display='none';$('spinBtn').style.display='none';$('slamBtn').style.display='none';$('atkBtn').style.display='none';$('bossBarWrap').style.display='none';
  SAVE.endlessUnlocked=true;$('btnEndless').style.display='block';
@@ -1965,7 +1993,7 @@ function victory(){try{localStorage.removeItem('gemfall_resume')}catch(e){}if(G.
 function pauseGame(){if(G.state!=='PLAYING')return;G.state='PAUSED';$('pauseBuild').innerHTML='<b>Build:</b> '+buildRowHTML()+'<br>❤️ '+Math.ceil(P.hp)+'/'+P.maxhp+' · ⭐ Lv '+P.level+' · 💀 '+G.kills+' kills · 🔥 Best combo ×'+G.bestCombo;
  const _dps=G.time>3?Math.round((G.dmgDealt||0)/G.time):0;$('pauseStats').innerHTML='📊 Run: ~'+_dps+' DPS · 💎 '+(G.gemsRun||0)+' gems · ⏱️ '+fmtTime(G.time)+'<br>👑 Elites slain: '+(G.elitesRun||0)+' · 🌟 Legendaries found: '+(SAVE.stats.legendaries||0)+(()=>{const _tw=Object.entries(G.wepDmg||{}).sort((a,b)=>b[1]-a[1])[0];return _tw?'<br>⚔️ Top weapon: '+_tw[0]+' · '+Math.round(_tw[1])+' dmg':''})();
  $('pauseStats').innerHTML+='<br>🧬 Synergies: '+(activeSynergies().length?activeSynergies().join(' · '):'none yet')+'<br>☠️ Next-wave threat: '+'☠'.repeat(threatLevel(G.wave+1));
- $('btnSpeed').textContent='⏩ Speed: '+(SAVE.settings.speed||1)+'×';renderLoadout();showScreen('scr-pause')}
+ $('btnSpeed').textContent='⏩ Speed: '+(SAVE.settings.speed||1)+'×';renderLoadout();writeSnapshot();showScreen('scr-pause')}
 function renderLoadout(){const box=$('loadoutBox');if(!box)return;let s='<b>🎯 Manual Aim</b> <span style="color:#a5b4fc;font-size:12px">hold mouse / right stick to fire · '+manualCount()+'/'+manualMax()+' manual</span>';
  for(const id in P.weapons){const w=P.weapons[id];s+='<div style="display:flex;justify-content:space-between;align-items:center;margin:5px 0"><span>'+WEAPONS[id].icon+' '+WEAPONS[id].name+' <span style="color:#a5b4fc">Lv '+w.lvl+' '+'●'.repeat(w.lvl)+'○'.repeat(Math.max(0,5-w.lvl))+(w.evo?' ✦':'')+'</span></span><button data-man="'+id+'" style="padding:6px 12px;border-radius:9px;border:2px solid '+(w.manual?'#f59e0b':'#6d5bd0')+';background:'+(w.manual?'rgba(245,158,11,.25)':'rgba(40,25,90,.6)')+';color:#fff;font-weight:700;cursor:pointer">'+(w.manual?'🎯 MANUAL':'AUTO')+'</button></div>'}
  box.innerHTML=s;
@@ -1975,12 +2003,15 @@ function renderLoadout(){const box=$('loadoutBox');if(!box)return;let s='<b>🎯
    w.manual=true;SAVE.settings.manualW=Object.keys(P.weapons).filter(x=>P.weapons[x].manual)}
   saveGame();renderLoadout()})}
 function resumeGame(){if(G.state!=='PAUSED')return;G.state='PLAYING';showScreen(null)}
-function quitToTitle(){G.state='MENU';$('hud').classList.remove('active');$('dashBtn').style.display='none';$('spinBtn').style.display='none';$('slamBtn').style.display='none';$('atkBtn').style.display='none';AU.intensity=0;refreshTitle();showScreen('scr-title')}
+function quitToTitle(){if(!G._banked&&G.mode!=='trial'&&(G.state==='PLAYING'||G.state==='PAUSED'||G.state==='LEVELUP'||G.state==='SHOP'||G.state==='PORTAL'||G.state==='CONTRACT'||G.state==='SHRINE')){try{recordScore(false)}catch(e){}}
+ try{localStorage.removeItem(RESKEY())}catch(e){}
+ G.state='MENU';$('hud').classList.remove('active');$('dashBtn').style.display='none';$('spinBtn').style.display='none';$('slamBtn').style.display='none';$('atkBtn').style.display='none';AU.intensity=0;refreshTitle();showScreen('scr-title')}
 
 /* ================= SCREENS / UI ================= */
-function fitScreen(scr){if(!scr)return;const base=(SAVE.settings&&SAVE.settings.uiScale!=null)?SAVE.settings.uiScale:0.88;let z=base;scr.style.setProperty('--uiz',String(z));let guard=0;while(guard++<16&&(scr.scrollHeight>scr.clientHeight+2||scr.scrollWidth>scr.clientWidth+2)&&z>0.5){z=Math.max(0.5,+(z-0.04).toFixed(2));scr.style.setProperty('--uiz',String(z))}}
+function fitScreen(scr){if(!scr)return;const base=(SAVE.settings&&SAVE.settings.uiScale!=null)?SAVE.settings.uiScale:0.88;let uh=0,uw=0;for(const c of scr.children){const cs=getComputedStyle(c);uh+=c.offsetHeight+(parseFloat(cs.marginTop)||0)+(parseFloat(cs.marginBottom)||0);uw=Math.max(uw,c.offsetWidth)}const f=Math.min(1,(scr.clientHeight-8)/Math.max(uh,1),(scr.clientWidth-8)/Math.max(uw,1));const z=Math.max(0.5,Math.min(base,+(base*f).toFixed(3)));scr.style.setProperty('--uiz',String(z))}
 function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
- if(id){$(id).classList.add('active');const _fs=$(id);requestAnimationFrame(()=>fitScreen(_fs));setTimeout(()=>fitScreen(_fs),90)}}
+ const _hudOk={'scr-pause':1,'scr-levelup':1,'scr-shrine':1,'scr-contract':1,'scr-portal':1,'scr-shop':1};$('hud').classList.toggle('chromeOff',!!(id&&!_hudOk[id]));
+ if(id){$(id).classList.add('active');const _fs=$(id);requestAnimationFrame(()=>fitScreen(_fs));setTimeout(()=>fitScreen(_fs),90)}gfReportNav()}
 function refreshTitle(){const dk=new Date().toISOString().slice(0,10);const mods=['Swift Day +10% speed','Rich Day +25% gems','Frenzy Day +10% damage','Calm Day — slower foes','Tempest Day — fast foes, +25% score','Magnet Day — +50% magnet','Brittle Day — +30% damage both ways'];
  $('dailyLine').textContent='📅 '+dk+' · '+mods[Number(dk.replace(/-/g,''))%7]+(SAVE.dailyBest[dk]?' · 🏆 Best today: '+SAVE.dailyBest[dk]:'');
  $('btnAsc').style.display=SAVE.endlessUnlocked?'block':'none';$('titleLine').textContent=(SAVE.eternal?'👑 GEMFALL ETERNAL ':'')+((SAVE.title&&(TITLES.find(t=>t[0]===SAVE.title)||[])[1])||'');$('btnNightmare').style.display=(SAVE.stats.bestWave>=25||(SAVE.pb&&SAVE.pb.endless&&SAVE.pb.endless.wave>=25))?'block':'none';$('btnRush').style.display=(Object.keys(SAVE.bossFirst||{}).length>=5)?'block':'none';$('btnAsc').textContent='⬆️ Ascension: '+(SAVE.ascension?'ON (+25% enemy HP · +50% gems)':'OFF');
@@ -1989,7 +2020,7 @@ function refreshTitle(){const dk=new Date().toISOString().slice(0,10);const mods
 function buildVault(){$('vaultGems').textContent='🏦 You hold '+SAVE.gems+' Vault Gems';
  const grid=$('vaultGrid');grid.innerHTML='';
  for(const def of METADEF){const[id, ,desc,max,costs]=def;const tier=metaTier(id);const maxed=tier>=max;
-  const cost=maxed?null:costs[tier];const d=document.createElement('div');d.className='shopItem'+((!maxed&&(tier===0||SAVE.gems>=cost))?' canBuy':'');
+  const cost=maxed?null:costs[tier];const d=document.createElement('div');d.className='shopItem'+((!maxed&&SAVE.gems>=cost)?' canBuy':'');
   d.innerHTML='<h4>'+def[1]+'</h4><p>'+desc+'</p><p>'+'◆'.repeat(tier)+'◇'.repeat(max-tier)+'</p>'+
    (maxed?'<p class="cost">MAXED</p>':'<button class="btn small gold buyOne">Buy · 🏦 '+cost+'</button> <button class="btn small buyMax">Buy Max</button>');
   if(!maxed){const b=d.querySelector('.buyOne');b.disabled=SAVE.gems<cost;const bm=d.querySelector('.buyMax');bm.disabled=SAVE.gems<cost;bm.onclick=()=>{let t2=metaTier(id);while(t2<max&&SAVE.gems>=costs[t2]){SAVE.gems-=costs[t2];SAVE.meta[id]=++t2;if(id==='revive')SAVE.meta.revive=1;if(id==='dashp')SAVE.meta.dashp=1;if(id==='bless')SAVE.meta.bless=1}if(t2>metaTier(id)){}ach('bulk1');sfx('chest');saveGame();buildVault();refreshTitle()};
@@ -2030,9 +2061,13 @@ function advScore(){const A=ADVENTURES[G.advId];if(!A)return 1;if(A.goal.type===
 function startAdventure(id){const A=ADVENTURES[id];if(!A)return;startRun('normal');G.mode='adv';G.advId=id;G.theme=A.theme;P.weapons={};for(const k in A.weapons)P.weapons[k]={lvl:A.weapons[k],cd:0,evo:false};announce('🗺️ '+A.name.toUpperCase()+' — '+(A.goal.type==='wave'?('clear '+A.goal.n+' waves'):A.goal.type==='time'?('survive '+Math.floor(A.goal.n/60)+':'+String(A.goal.n%60).padStart(2,'0')):('fell '+A.goal.n+' foes')),1)}
 function onWaveStart(){if(G.state!=='PLAYING')return;if(G.runMod==='rooted'&&G.wave>=10){SAVE.stats.rootedWin=1;ach('root1')}
  if(G.advId){const A=ADVENTURES[G.advId];if(A&&((A.goal.type==='wave'&&G.wave>A.goal.n)||(A.goal.type==='time'&&G.time>=A.goal.n)||(A.goal.type==='kills'&&G.kills>=A.goal.n))){victory();return}}
- if(G.mode==='normal'&&G.wave>=2){try{localStorage.setItem('gemfall_resume',JSON.stringify({mode:G.mode,wave:G.wave,time:G.time,kills:G.kills,level:P.level,xp:P.xp,xpNext:P.xpNext,hp:P.hp,maxhp:P.maxhp,weapons:P.weapons,passives:P.passives}))}catch(e){}}
+ if(G.mode==='normal'&&G.wave>=2)writeSnapshot();
  if(G.mode==='normal'&&!G.contract&&G.wave>=3&&G.wave%3===0&&G.wave>(G._contractCd||0)){G.state='CONTRACT';G.contractOffer={n:30+G.wave*5,t:60};$('contractText').textContent='Fell '+G.contractOffer.n+' foes in 60 seconds → +2 🔷. Fail: foes move 10% faster for 60s.';showScreen('scr-contract')}}
-function resumeRun(){let sn=null;try{sn=JSON.parse(localStorage.getItem('gemfall_resume'))}catch(e){}if(!sn)return;startRun(sn.mode||'normal');G.wave=sn.wave;G.time=sn.time;G.kills=sn.kills;P.level=sn.level;P.xp=sn.xp;P.xpNext=sn.xpNext;P.maxhp=sn.maxhp;P.hp=sn.hp;P.weapons=sn.weapons;P.passives=sn.passives;announce('▶ RUN RESUMED — Wave '+sn.wave,1)}
+function resumeRun(){let sn=null;try{sn=JSON.parse(localStorage.getItem(RESKEY()))}catch(e){}if(!sn)return;const _runsBefore=SAVE.stats.runs||0;startRun(sn.mode||'normal');SAVE.stats.runs=_runsBefore;G.wave=sn.wave;G.time=sn.time;G.kills=sn.kills;
+ if(sn.v>=2){G.combo=sn.combo||0;G.bestCombo=sn.bestCombo||0;G.gemsRun=sn.gemsRun||0;G.vaultRun=sn.vaultRun||0;G.gemsCollected=sn.gemsCollected||0;G.elitesRun=sn.elitesRun||0;G.dmgDealt=sn.dmgDealt||0;G.wepDmg=sn.wepDmg||{};G.banished=sn.banished||{};G.banishUsed=sn.banishUsed||0;G.theme=sn.theme||G.theme;G.themeBuff=sn.themeBuff||null;G.ascended=!!sn.ascended;G.advId=sn.advId||null;G.trialWeapon=sn.trialWeapon||null;G.runMod=sn.runMod||null;G.avarice=!!sn.avarice;G.wager=sn.wager||0;G.dashUsed=!!sn.dashUsed;if(sn.tut)G.tut=sn.tut;G.rerolls=(sn.rerolls!=null?sn.rerolls:G.rerolls);G.freeReroll=(sn.freeReroll!=null?sn.freeReroll:G.freeReroll);G.revives=(sn.revives!=null?sn.revives:G.revives);G.shopRevive=sn.shopRevive||0;G.insurance=sn.insurance||0;G.contract=sn.contract||null;G.contractCurse=sn.contractCurse||0;G._contractCd=sn.contractCd||0;G.buffs=sn.buffs||{};G.shield=sn.shield||0;G.guardHeart=!!sn.guardHeart;G.scoreBonus=sn.scoreBonus||0;G.shardsRun=sn.shardsRun||0;G.draftN=sn.draftN||0;G.firstChest=sn.firstChest||0;G.elitesSpawned=sn.elitesSpawned||0;if(sn.gateSpawned)G._gateSpawned=1;G.shrineT=(sn.shrineT!=null?sn.shrineT:G.shrineT);G.bossShrineT=(sn.bossShrineT!=null?sn.bossShrineT:G.bossShrineT);G.shrineRerolled=sn.shrineRerolled||0;if(sn.shrine)G.shrine={x:sn.shrine.x,y:sn.shrine.y,used:!!sn.shrine.used};if(sn.shrineB)G.shrineB={x:sn.shrineB.x,y:sn.shrineB.y,used:!!sn.shrineB.used}}
+ P.level=sn.level;P.xp=sn.xp;P.xpNext=sn.xpNext;P.weapons=sn.weapons;P.passives=sn.passives;
+ if(sn.v>=2){if(sn.boosts)P.boosts=sn.boosts;if(sn.relic!==undefined)P.relic=sn.relic;if(sn.trades)P.trades=sn.trades;if(sn.weaponDmg)P.weaponDmg=sn.weaponDmg;if(sn.shieldHp!=null)P.shieldHp=sn.shieldHp;if(sn.lvlHp!=null)P.lvlHp=sn.lvlHp}
+ applyPassiveStats();P.maxhp=sn.maxhp;P.hp=sn.hp;G._banked=0;saveGame();announce('▶ RUN RESUMED — Wave '+sn.wave,1)}
 function useAbility(){if(G.state!=='PLAYING'||(G.abilCd||0)>0||!P.alive)return;G.abilCd=18;SAVE.stats.abils=(SAVE.stats.abils||0)+1;const sk=SAVE.settings.skin;
  if(sk==='emerald'||sk==='verdant'){P.hp=Math.min(P.maxhp,P.hp+30);ringFx(P.x,P.y,80,'#4ade80');floatText(P.x,P.y-34,'✨ MEND +30','#4ade80',15);sfx('chime')}
  else if(sk==='obsidian'||sk==='ashen'){const a=(typeof AIM!=='undefined'&&AIM.on)?AIM.ang:((P.face||1)>0?0:Math.PI);let nx=P.x+Math.cos(a)*260,ny=P.y+Math.sin(a)*260;const dl=Math.hypot(nx,ny),mx=(G.arenaR||800)-40;if(dl>mx){nx*=mx/dl;ny*=mx/dl}burst(P.x,P.y,'#a78bfa',12,160,3,'star',0.4);P.x=nx;P.y=ny;burst(P.x,P.y,'#a78bfa',12,160,3,'star',0.4);sfx('phase')}
@@ -2042,13 +2077,15 @@ function useAbility(){if(G.state!=='PLAYING'||(G.abilCd||0)>0||!P.alive)return;G
  else if(sk==='frost'){for(const e of enemies){if(e.alive)e.frozen=e.boss?1.0:2.5}ringFx(P.x,P.y,420,'#a5f3fc');floatText(P.x,P.y-34,'❄️ DEEP FREEZE','#a5f3fc',15);sfx('freeze')}
  else{let hit=0;for(const e of enemies){if(e.alive&&Math.hypot(e.x-P.x,e.y-P.y)<215){damageEnemy(e,130,false,(e.x-P.x)*2,(e.y-P.y)*2,'Nova Burst');hit++}}ringFx(P.x,P.y,215,'#f59e0b');addShake(6);floatText(P.x,P.y-34,'✨ NOVA'+(hit?' ×'+hit:''),'#fbbf24',15);sfx('stomp')}}
 function openSetup(){const ss=$('setupSkin');ss.innerHTML=SAVE.skins.map(k=>{const f=SKINS.find(x=>x[0]===k);return '<option value="'+k+'"'+(SAVE.settings.skin===k?' selected':'')+'>'+(f?f[1]:k)+'</option>'}).join('');const _hst=(SAVE.heroStats||{})[SAVE.settings.skin]||{runs:0,kills:0,bestTime:0};$('setupStats').textContent='🛡️ This hero — Runs '+_hst.runs+' · Kills '+_hst.kills+' · Best time '+fmtTime(_hst.bestTime);const as=SAVE.advStars||{};const star=id=>as[id]?(' · '+'⭐'.repeat(as[id])):'';$('btnAdv1').textContent='🌋 Adventure I — Ember Sprint (clear 8 waves)'+star('adv1');$('btnAdv2').textContent='❄️ Adventure II — Frost Endurance (survive 4:00)'+star('adv2');$('btnAdv3').textContent='🌿 Adventure III — Thornwood Hunt (fell 150 foes)'+star('adv3');showScreen('scr-setup')}
-function switchProfile(p){if(p===PROF)return;ach('prof1');saveGame();PROF=p;try{localStorage.setItem('gemfall_profile',p)}catch(e){}location.reload()}
-function exportSave(){const blob=new Blob([JSON.stringify(SAVE,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='gemfall-save-profile-'+PROF+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('💾 Save exported (Profile '+PROF+')')}
-function importSaveText(){const t=$('importBox').value.trim();if(!t){toast('Paste a save JSON first');return}try{const o=JSON.parse(t);if(!o.stats||!o.settings)throw new Error('shape');SAVE=sanitizeSave(o);saveGame();toast('💾 Save imported — reloading');setTimeout(()=>location.reload(),600)}catch(e){toast('⚠️ Import failed: not a GEMFALL save')}}
+function switchProfile(p){if(p===PROF)return;if(typeof G!=='undefined'&&G.state&&G.state!=='MENU'&&G.state!=='BOOT'&&G.state!=='OVER'){toast('⏸️ A run is in progress — quit or finish it before switching profiles');const _sp=$('setProfile');if(_sp)_sp.value=PROF;return}ach('prof1');saveGame();PROF=p;try{localStorage.setItem('gemfall_profile',p)}catch(e){}location.reload()}
+function exportSave(){const blob=new Blob([JSON.stringify(SAVE,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='gemfall-save-profile-'+PROF+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);if(typeof GemfallBridge==='undefined')toast('💾 Save exported (Profile '+PROF+')');else toast('💾 Saving to Downloads…')}
+function gfSnapshotBeforeImport(){try{localStorage.setItem('gemfall_preImport',JSON.stringify({t:Date.now(),prof:PROF,save:SAVE}))}catch(e){}}
+function gfUndoRow(){try{const r=$('undoImportRow');if(!r)return;const s=JSON.parse(localStorage.getItem('gemfall_preImport')||'null');r.style.display=(s&&s.prof===PROF)?'':'none'}catch(e){}}
+function importSaveText(){const t=$('importBox').value.trim();if(!t){toast('Paste a save JSON first');return}try{const o=JSON.parse(t);if(!o||typeof o!=='object'||!o.stats||!o.settings||typeof o.stats!=='object'||typeof o.settings!=='object')throw new Error('shape');gfSnapshotBeforeImport();SAVE=sanitizeSave(o);saveGame();toast('💾 Save imported — reloading (↩️ Undo Last Import is in Settings)');setTimeout(()=>location.reload(),600)}catch(e){toast('⚠️ Import failed: not a GEMFALL save — nothing changed')}}
 const WEAKNESS={shardling:'Fire',rat:'Fire',bat:'Lightning',wisp:'Ice',golem:'Lightning',brute:'Poison',archer:'Fire',matriarch:'Fire',necro:'Fire',shieldbearer:'Flank it — blocks the front',sapper:'Ice',mimic:'Lightning',skeleton:'Fire',goblin:'Fire',titan:'Ice',wyrm:'Lightning',vexa:'Poison',coal:'Ice',choir:'Fire'};
 function pct84(){let got=0;const c=k=>{if(k)got++};c((SAVE.stats.surfs||0)>0);c((SAVE.stats.anvils||0)>0);c((SAVE.stats.contracts||0)>0);c((SAVE.stats.supers||0)>0);c(Object.keys(SAVE.advStars||{}).length>0);c((SAVE.stats.abils||0)>0);c(!!SAVE.ach.pho1);c(!!SAVE.stats.rootedWin);c(!!SAVE.stats.sss);c(!!SAVE.ach.bulk1);return Math.round(got/10*100)}
 function cycleSocket(i){SAVE.sockets=SAVE.sockets||[null,null,null];SAVE.socketGems=SAVE.socketGems||{};const cur=SAVE.sockets[i];const avail=t=>{const used=SAVE.sockets.filter((x,j)=>j!==i&&x===t).length;return (SAVE.socketGems[t]||0)>used};const opts=[null,...['ruby','sapphire','emerald'].filter(t=>t!==cur&&avail(t))];SAVE.sockets[i]=opts[(opts.indexOf(cur)+1)%opts.length];saveGame();renderCosmetics()}
-function photoShot(){ach('pho1');document.body.classList.add('photo');setTimeout(()=>{cv.toBlob(b=>{if(b){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='gemfall-photo.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}document.body.classList.remove('photo')})},380)}
+function photoShot(done){ach('pho1');document.body.classList.add('photo');setTimeout(()=>{cv.toBlob(b=>{if(b){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='gemfall-photo.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);if(typeof GemfallBridge==='undefined')toast('📸 Photo saved — check Downloads')}document.body.classList.remove('photo');if(done)done()})},380)}
 function buildCredits(){const st=SAVE.stats;const _lr=G.lastRunStats?('🎬 This run: 🌊 Wave <b>'+G.lastRunStats.wave+'</b> · 💀 <b>'+G.lastRunStats.kills+'</b> kills · ⏱️ <b>'+fmtTime(G.lastRunStats.time)+'</b><br>'):'';$('creditsStats').innerHTML=_lr+'🏃 Runs: <b>'+st.runs+'</b> · 💀 Lifetime kills: <b>'+st.kills+'</b><br>🌊 Best wave: <b>'+st.bestWave+'</b> · 🏦 Gems earned: <b>'+(st.gemsEarned||0)+'</b><br>⏱️ Time in the Rift: <b>'+fmtTime(st.playSecs||0)+'</b> · 🌟 Unlock progress: <b>'+eternalPct()+'%</b>'}
 function buildBestiary(){const g=$('monGrid');g.innerHTML='';{const q=questState();const qd=document.createElement('div');qd.style.cssText='grid-column:1/-1;background:rgba(124,58,237,.12);border:1px solid #7c3aed;border-radius:12px;padding:10px 14px;font-size:13.5px;line-height:1.65';
  qd.innerHTML='<b>📜 Weekly Quests</b> (week of '+q.week+')<br>👑 Bosses felled: '+Math.min(3,q.prog.boss)+'/3 → +100 🏦 '+(q.done.boss?'✅':'')+'<br>🌊 Reach wave 15: '+(q.prog.wave15?'done':'not yet')+' → +75 🏦 '+(q.done.wave15?'✅':'')+'<br>👑 Elite kills: '+Math.min(25,q.prog.elites)+'/25 → +75 🏦 '+(q.done.elites?'✅':'')+'<br>📜 Contracts done: '+Math.min(2,q.prog.contracts||0)+'/2 → +75 🏦 '+(q.done.contracts?'✅':'')+'<br>🔗 100-chains: '+Math.min(3,q.prog.chains||0)+'/3 → +75 🏦 '+(q.done.chains?'✅':'')+'<br>🗡️ No-dash wave 10: '+((q.prog.nodash)?'done':'not yet')+' → +100 🏦 '+(q.done.nodash?'✅':'')+'<br>🕊️ Pacifist minute: '+((q.prog.pacifist)?'done':'not yet')+' → +75 🏦 '+(q.done.pacifist?'✅':'');g.appendChild(qd)}if(SAVE.affixSeen){const lg=document.createElement('div');lg.style.cssText='grid-column:1/-1;text-align:center;font-size:13px;color:#fca5a5;padding:2px';lg.textContent='👑 Elite affixes: 🔥 Molten · ❄️ Frozen · 🔮 Arcane · 🩸 Vampiric · 💨 Swift · 🛡️ Armored';g.appendChild(lg)}const art={shardling:'shardling',brute:'brute',wisp:'wisp',golem:'golem',titan:'titan',wyrm:'wyrm'};
@@ -2078,7 +2115,7 @@ function endIntro(done){introTimers.forEach(clearTimeout);introTimers=[];$('intr
 function applyUiScale(){document.documentElement.style.setProperty('--uiz',String((SAVE.settings&&SAVE.settings.uiScale!=null)?SAVE.settings.uiScale:0.88))}
 function buzz(p){if(SAVE.settings&&SAVE.settings.haptics===0)return;if(navigator.vibrate)navigator.vibrate(p)}
 addEventListener('resize',()=>{const _a=document.querySelector('.screen.active');if(_a)setTimeout(()=>fitScreen(_a),70)})
-function wire(){applyUiScale();$('btnPlay').onclick=()=>{AU.resume();startRun(G.dailySeed?'daily':'normal')};$('btnCursed').onclick=()=>{AU.resume();startRun('cursed')};$('btnNightmare').onclick=()=>{AU.resume();startRun('nightmare')};$('btnRush').onclick=()=>{AU.resume();startRun('rush')};$('btnCredits').onclick=()=>{buildCredits();showScreen('scr-credits')};$('btnPhoto').onclick=()=>{G.photo=1;showScreen(null);$('hud').style.visibility='hidden';const ex=()=>{G.photo=0;$('hud').style.visibility='';showScreen('scr-pause');removeEventListener('pointerdown',ex)};setTimeout(()=>addEventListener('pointerdown',ex),60)};$('btnWager').onclick=()=>{if(SAVE.gems<100){toast('🎲 Hardcore Wager needs 100 🏦 in the vault');return}SAVE.gems-=100;saveGame();AU.resume();startRun('hardcore')};$('btnShopClose').onclick=()=>{if(G.shopFromPortal){G.state='PORTAL';showScreen('scr-portal')}else{showScreen(null);G.state='PLAYING'}};
+function wire(){applyUiScale();$('btnPlay').onclick=()=>{AU.resume();startRun(G.dailySeed?'daily':'normal')};$('btnCursed').onclick=()=>{AU.resume();startRun('cursed')};$('btnNightmare').onclick=()=>{AU.resume();startRun('nightmare')};$('btnRush').onclick=()=>{AU.resume();startRun('rush')};$('btnCredits').onclick=()=>{buildCredits();showScreen('scr-victory')};$('btnPhoto').onclick=()=>{G.photo=1;showScreen(null);$('hud').style.visibility='hidden';const ex=()=>{removeEventListener('pointerdown',ex);photoShot(()=>{G.photo=0;$('hud').style.visibility='';if(G.state==='PAUSED')showScreen('scr-pause')})};setTimeout(()=>addEventListener('pointerdown',ex),60)};$('btnWager').onclick=()=>{if(SAVE.gems<100){toast('🎲 Hardcore Wager needs 100 🏦 in the vault');return}SAVE.gems-=100;saveGame();AU.resume();startRun('hardcore')};$('btnShopClose').onclick=()=>{if(G.shopFromPortal){G.state='PORTAL';showScreen('scr-portal')}else{showScreen(null);G.state='PLAYING'}};
  $('btnEndless').onclick=()=>startRun('endless');
  $('btnDaily').onclick=()=>{G.dailySeed=true;startRun('daily')};
  $('btnAsc').onclick=()=>{SAVE.ascension=!SAVE.ascension;saveGame();refreshTitle();toast(SAVE.ascension?'⬆️ Ascension ON — glory awaits':'⬆️ Ascension OFF')};
@@ -2086,17 +2123,17 @@ function wire(){applyUiScale();$('btnPlay').onclick=()=>{AU.resume();startRun(G.
   if(!spent){toast('Nothing to respec yet');return}
   if(confirm('Respec? Refund '+spent+' Vault Gems and reset ALL Vault upgrades?')){SAVE.gems+=spent;SAVE.meta={};saveGame();buildVault();refreshTitle();toast('↩️ Respec done: +'+spent+' 🏦')}};
  $('btnExport').onclick=()=>{try{$('saveCode').value=btoa(unescape(encodeURIComponent(JSON.stringify(SAVE))));toast('⬆️ Save code ready — copy it somewhere safe')}catch(e){toast('Export failed')}};
- $('btnImport').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('saveCode').value.trim()))));SAVE=sanitizeSave(o);saveGame();refreshTitle();toast('⬇️ Save imported!')}catch(e){toast('⚠️ That code did not parse — nothing changed')}};
+ $('btnImport').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('saveCode').value.trim()))));if(!o||typeof o!=='object'||!o.stats||!o.settings||typeof o.stats!=='object'||typeof o.settings!=='object')throw new Error('shape');gfSnapshotBeforeImport();SAVE=sanitizeSave(o);saveGame();toast('⬇️ Save imported — reloading (↩️ Undo Last Import is in Settings)');setTimeout(()=>location.reload(),600)}catch(e){toast('⚠️ That code did not parse — nothing changed')}};
  $('btnVault').onclick=()=>{buildVault();showScreen('scr-vault')};
  $('btnHow').onclick=()=>showScreen('scr-how');
  $('btnScores').onclick=()=>{buildScores();showScreen('scr-scores')};
  $('btnBestiary').onclick=()=>{buildBestiary();showScreen('scr-bestiary')};
  $('btnAch').onclick=()=>{buildAch();showScreen('scr-ach')};
  $('btnStats').onclick=()=>{buildStats();showScreen('scr-stats')};
- $('btnSettings').onclick=()=>{const bs=localStorage.getItem('gemfall_backupSnap');$('backupLine').textContent=bs?('🛟 Fleet backup snapshot: '+new Date(+bs).toLocaleString()):'🛟 Dual-slot local save active (corruption-proof, auto-rotating)';showScreen('scr-settings')};
- $('btnCredits').onclick=()=>showScreen('scr-credits');
+ $('btnSettings').onclick=()=>{const bs=localStorage.getItem('gemfall_backupSnap');let _bt='';if(bs){try{_bt=new Date(JSON.parse(bs).t||0).toLocaleString()}catch(e){_bt=''}}$('backupLine').textContent=bs?('🛟 Fleet backup snapshot: '+_bt):'🛟 Dual-slot local save active (corruption-proof, auto-rotating)';gfUndoRow();showScreen('scr-settings')};
+ $('btnCredits2').onclick=()=>showScreen('scr-credits');
  document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{if(G.state==='PAUSED'){showScreen('scr-pause')}else{refreshTitle();showScreen('scr-title');G.state='MENU'}});
- $('pauseBtn').onclick=()=>pauseGame();$('btnResume').onclick=()=>resumeGame();$('btnPhoto').onclick=()=>photoShot();
+ $('pauseBtn').onclick=()=>pauseGame();$('btnResume').onclick=()=>resumeGame();
 $('btnSetup').onclick=()=>openSetup();$('btnSetupBack').onclick=()=>showScreen('scr-title');
 $('btnLaunch').onclick=()=>{startRun('normal');G.runMod=selMod;G.avarice=avariceOn;applyRunMod();if(selMod)toast('🧙 Modifier: '+selMod.toUpperCase())};
 $('btnAdv1').onclick=()=>startAdventure('adv1');$('btnAdv2').onclick=()=>startAdventure('adv2');$('btnAdv3').onclick=()=>startAdventure('adv3');
@@ -2113,7 +2150,9 @@ $('setAutoDraft').onchange=e=>{SAVE.settings.autoDraft=+e.target.value;saveGame(
 $('setProfile').onchange=e=>{switchProfile(e.target.value)};
 $('btnExportSave').onclick=()=>exportSave();
 $('btnImportSave').onclick=()=>importSaveText();
-try{const _rs=localStorage.getItem('gemfall_resume');if(_rs){const _rj=JSON.parse(_rs);const _rb=$('btnResumeRun');_rb.style.display='';_rb.textContent='▶ RESUME RUN — Wave '+_rj.wave+', Lv '+_rj.level}}catch(e){}
+gfUndoRow();$('btnUndoImport').onclick=()=>{try{const s=JSON.parse(localStorage.getItem('gemfall_preImport')||'null');if(!s||!s.save){toast('Nothing to undo');return}SAVE=sanitizeSave(s.save);localStorage.removeItem('gemfall_preImport');saveGame();toast('↩️ Import undone — reloading');setTimeout(()=>location.reload(),500)}catch(e){toast('⚠️ Undo failed')}};
+$('btnRestoreSnap').onclick=()=>{if(window.__fleetRestoreBackup&&__fleetRestoreBackup()){toast('🛟 Backup snapshot restored — reloading');setTimeout(()=>location.reload(),500)}else toast('🛟 No backup snapshot yet')};
+try{const _rs=localStorage.getItem(RESKEY());if(_rs){const _rj=JSON.parse(_rs);const _rb=$('btnResumeRun');_rb.style.display='';_rb.textContent='▶ RESUME RUN — Wave '+_rj.wave+', Lv '+_rj.level}}catch(e){}
  $('btnRestart2').onclick=()=>startRun(G.mode);
  $('btnQuit').onclick=()=>{const b=$('btnQuit');if(b.dataset.arm){b.dataset.arm='';b.textContent='🏠 Quit to Title';quitToTitle()}else{b.dataset.arm='1';b.textContent='🏠 Sure? Tap again to quit';setTimeout(()=>{b.dataset.arm='';b.textContent='🏠 Quit to Title'},2600)}};
  $('btnPauseSettings').onclick=()=>showScreen('scr-settings');
@@ -2121,12 +2160,12 @@ try{const _rs=localStorage.getItem('gemfall_resume');if(_rs){const _rj=JSON.pars
  $('muteBtn').oncontextmenu=e=>{e.preventDefault();showScreen('scr-settings')};
  $('btnBuyReroll').onclick=()=>{if(SAVE.gems>=30){SAVE.gems-=30;G.rerolls++;saveGame();$('btnReroll').textContent='🎲 Reroll ('+G.rerolls+')';$('btnReroll').disabled=false;toast('🎲 +1 reroll purchased')}else toast('Not enough Vault Gems (30 🏦)')};
  $('btnReroll').onclick=()=>{if(G.freeReroll>0)G.freeReroll--;else if(G.rerolls>0)G.rerolls--;else return;lvChoices=rollChoices();renderLvCards();$('btnReroll').textContent=G.freeReroll>0?'🎲 Reroll (FREE)':'🎲 Reroll ('+G.rerolls+')';$('btnReroll').disabled=!(G.freeReroll>0||G.rerolls>0)};
- $('btnAgain').onclick=()=>startRun(G.mode);$('btnLap').onclick=()=>{startRun('endless');G.lap=1;G.wave=19;G.waveT=30;announce('🏁 VICTORY LAP! Foes +50% HP — +1 🔷 every 5 waves',1)};$('btnOverCredits').onclick=()=>{buildCredits();showScreen('scr-credits')};$('btnOverTitle').onclick=()=>quitToTitle();
+ $('btnAgain').onclick=()=>startRun(G.mode);$('btnLap').onclick=()=>{startRun('endless');G.lap=1;G.wave=19;G.waveT=30;announce('🏁 VICTORY LAP! Foes +50% HP — +1 🔷 every 5 waves',1)};$('btnOverCredits').onclick=()=>{buildCredits();showScreen('scr-victory')};$('btnOverTitle').onclick=()=>quitToTitle();
  $('btnOverVault').onclick=()=>{buildVault();showScreen('scr-vault')};
  const st=SAVE.settings;
  $('setParticles').value=String(st.particles);$('setDmgSize').value=String(st.dmgSize);$('setJoy').value=String(st.joy);
  $('setMusic').value=st.music;$('setSfx').value=st.sfx;$('setShake').value=String(st.shake);$('setDmg').value=String(st.dmg);$('setFlash').value=String(st.flash);$('setFps').value=String(st.fps);$('setDiablo').value=String(st.diablo||0);$('setDead').value=(st.dead==null?10:st.dead);$('setBtnScale').value=st.btnScale||100;$('setDrift').value=String(st.drift||0);$('setHc').value=String(st.hc||0);document.body.classList.toggle('hc',!!st.hc);$('setBatt').value=String(st.batt||0);$('setDps').value=String(st.dps||0);$('setGothic').value=String(st.gothic||0);$('setRetro').value=String(st.retro||0);$('setBighead').value=String(st.bighead||0);$('setConfetti').value=String(st.confetti||0);$('setDrums').value=String(st.drums||0);$('setGoldjoy').value=String(st.goldjoy==null?1:st.goldjoy);document.body.classList.toggle('gothic',!!st.gothic);document.body.classList.toggle('retro',!!st.retro);document.body.classList.toggle('goldjoy',!!st.goldjoy&&SAVE.stats.bestWave>=15);$('setTheme').innerHTML='<option value="">Auto (rotate)</option>'+Object.keys(SAVE.themesCleared||{}).map(t=>'<option value="'+t+'">'+t+'</option>').join('');$('setTheme').value=st.themePick||'';$('setUiScale').value=String(st.uiScale==null?0.88:st.uiScale);applyUiScale();$('setRenderScale').value=String(st.renderScale||1);$('setSpeed').value=String(st.speed||1);$('setAutoDraft').value=String(st.autoDraft||0);$('setAutoBlade').value=String(st.autoBlade===false?0:1);$('setProfile').value=PROF;$('setHaptics').value=String(st.haptics==null?1:st.haptics);
- const skinSel=$('setSkin');skinSel.innerHTML=SKINS.map(s=>'<option value="'+s[0]+'">'+s[1]+'</option>').join('');skinSel.value=st.skin;
+ const skinSel=$('setSkin');skinSel.innerHTML=SKINS.filter(s=>SAVE.skins.includes(s[0])).map(s=>'<option value="'+s[0]+'">'+s[1]+'</option>').join('');skinSel.value=st.skin;
  $('setTone').value=st.tone||'fair';
  $('setMusic').oninput=e=>{st.music=+e.target.value;AU.setMusic(st.music);saveGame()};
  $('setSfx').oninput=e=>{st.sfx=+e.target.value;AU.setSfx(st.sfx);saveGame()};
@@ -2138,10 +2177,10 @@ try{const _rs=localStorage.getItem('gemfall_resume');if(_rs){const _rj=JSON.pars
  $('setDmgSize').onchange=e=>{st.dmgSize=+e.target.value;saveGame()};
  $('setJoy').onchange=e=>{st.joy=+e.target.value;joyEl.style.transform=st.joy?'scale(1.35)':'';saveGame()};
  if(st.joy)joyEl.style.transform='scale(1.35)';
- $('setSkin').onchange=e=>{st.skin=e.target.value;if(!SAVE.skins.includes(st.skin))SAVE.skins.push(st.skin);saveGame();toast('💎 Skin: '+st.skin)};
+ $('setSkin').onchange=e=>{const v=e.target.value;if(!SAVE.skins.includes(v)){e.target.value=SAVE.settings.skin;toast('🔒 That skin is not unlocked yet');return}st.skin=v;saveGame();toast('💎 Skin: '+st.skin)};
  $('setTone').onchange=e=>{st.tone=e.target.value;saveGame();toast('🧑🏾 Hero tone: '+e.target.selectedOptions[0].textContent)};
  $('btnIntroReplay').onclick=()=>{showScreen(null);playIntro(()=>{refreshTitle();showScreen('scr-title')})};
- $('btnWipe').onclick=()=>{if(confirm('Wipe ALL Gemfall saves, scores and Vault upgrades?')){localStorage.removeItem(SKEY()+'_A');localStorage.removeItem(SKEY()+'_B');localStorage.removeItem(SKEY()+'_meta');location.reload()}};
+ $('btnWipe').onclick=()=>{if(confirm('Wipe ALL Gemfall saves, scores and Vault upgrades? This removes EVERY profile, the resume snapshots and the backup snapshot.')){const _kill=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf('gemfall')===0)_kill.push(k)}for(const k of _kill)localStorage.removeItem(k);location.reload()}};
  /* secret title code: tap icon pattern G-E-M = click title 3x fast → topaz skin */
  let taps=0,tapT=0;$('scr-title').querySelector('.title').onclick=()=>{const now=performance.now();
   taps=(now-tapT<600)?taps+1:1;tapT=now;if(taps>=3){taps=0;if(!SAVE.skins.includes('topaz'))SAVE.skins.push('topaz');
@@ -2162,6 +2201,7 @@ function loop(ts){requestAnimationFrame(loop);if(!lastT)lastT=ts;let frame=(ts-l
   if(G.fps>0&&G.fps<45&&(G.dprS||1)>0.6){G.dprS=Math.max(0.6,(G.dprS||1)-0.15);resize()}
   else if(G.fps>57&&(G.dprS||1)<1){G.dprS=Math.min(1,(G.dprS||1)+0.15);resize()}}
  if(G.state==='PLAYING'){
+  G._asT=(G._asT||0)+frame;if(G._asT>=15){G._asT=0;saveGame();writeSnapshot()}
   if(performance.now()-(G.lastInputT||0)>20000)pauseGame();
   if(G.hitStop>0){G.hitStop-=frame;if(G.hitStop<=0)G.slowmoT=Math.max(G.slowmoT||0,0.1);RALPHA=1;render();return}
   if(G.slowmoT>0)G.slowmoT-=frame;acc+=frame*(G.slowmoT>0?(G.slowmoF||0.3):1)*(SAVE.settings.speed||1);let steps=0;
@@ -2173,8 +2213,19 @@ function loop(ts){requestAnimationFrame(loop);if(!lastT)lastT=ts;let frame=(ts-l
  else if(G.state==='LEVELUP'||G.state==='PAUSED'||G.state==='SHRINE')render();
  else if(G.state==='OVER')renderMenuBg()}
 
+/* ================= ANDROID BACK (v2.4, #13) ================= */
+window.__gemfallBack=function(){try{
+ if(G.state==='PLAYING'){pauseGame();return true}
+ if(G.state==='PAUSED'){const a=document.querySelector('.screen.active');if(a&&a.id==='scr-pause')resumeGame();else showScreen('scr-pause');return true}
+ if(G.state==='SHOP'){if(G.shopFromPortal){G.state='PORTAL';showScreen('scr-portal')}else{G.state='PLAYING';showScreen(null)}return true}
+ if(G.state==='LEVELUP'||G.state==='SHRINE'||G.state==='CONTRACT'||G.state==='PORTAL')return true;
+ if(G.state==='OVER'){quitToTitle();return true}
+ if(G.state==='MENU'){const a=document.querySelector('.screen.active');if(a&&a.id!=='scr-title'){refreshTitle();showScreen('scr-title');return true}return false}
+ return false}catch(e){return false}};
+function gfReportNav(){try{if(typeof GemfallBridge!=='undefined'&&GemfallBridge.setNavState){let can=false;if(G.state==='MENU'){const a=document.querySelector('.screen.active');can=!!(a&&a.id!=='scr-title')}else if(G.state&&G.state!=='BOOT')can=true;GemfallBridge.setNavState(can)}}catch(e){}}
+
 /* ================= BOOT ================= */
-function boot(){loadAssets();wire();checkUnlocks();G.fpsShow=!!SAVE.settings.fps;refreshTitle();G.state='MENU';
+function boot(){loadAssets();wire();try{localStorage.removeItem('gemfall_resume')}catch(e){}if(window.GF_RECOVERED)setTimeout(()=>toast('🛟 Save recovered from the fleet backup snapshot'),700);checkUnlocks();G.fpsShow=!!SAVE.settings.fps;refreshTitle();G.state='MENU';setInterval(gfReportNav,600);
  window.__gfBooted=true;
  const go=()=>{refreshTitle();showScreen('scr-title')};
  if(!SAVE.seenIntro)playIntro(go);else go();
